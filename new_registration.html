@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Book COVID-19 Appointment - Schedule vaccination dose or diagnostic RT-PCR test.">
+  <meta name="author" content="COVID-19 Public Health Portal">
+  <title>Book Vaccine / Test Appointment | COVID-19 Information Portal</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+  <!-- Dynamic Header & Navbar -->
+  <div id="header-placeholder"></div>
+
+  <main role="main">
+    <div class="container" style="padding: 2.5rem 1.5rem 4rem;">
+      <div class="form-card" style="max-width: 620px; margin: 0 auto; background: #ffffff; padding: 2.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); border: 1px solid var(--border-color);">
+        <div class="form-header text-center" style="margin-bottom: 2rem;">
+          <div class="brand-icon" style="width: 52px; height: 52px; font-size: 1.6rem; background: linear-gradient(135deg, var(--primary), var(--teal)); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: white; margin: 0 auto 0.75rem;">💉</div>
+          <h2 style="font-size: 1.85rem; margin-bottom: 0.35rem; color: #0f172a;">Book COVID-19 Appointment</h2>
+          <p class="text-muted" style="margin-bottom: 0;">Schedule a vaccination dose or diagnostic RT-PCR test slot.</p>
+        </div>
+
+        <div id="bookingAlertBox"></div>
+
+        <form class="validate-form" novalidate id="bookingForm">
+          <!-- Service Type -->
+          <div class="form-group">
+            <label for="regTypeSelect" class="form-label">Service / Appointment Type <span class="required">*</span></label>
+            <select id="regTypeSelect" name="registration_type" class="form-control" onchange="handleTypeChange(this.value)">
+              <option value="vaccination_dose_1" selected>Vaccination Dose 1</option>
+              <option value="vaccination_dose_2">Vaccination Dose 2</option>
+              <option value="booster_precaution">Precaution / Booster Dose</option>
+              <option value="rtpcr_test">RT-PCR Diagnostic Test</option>
+            </select>
+          </div>
+
+          <!-- Dose Number -->
+          <div class="form-group" id="doseNumberGroup">
+            <label for="doseNumberInput" class="form-label">Dose Number</label>
+            <select id="doseNumberInput" name="dose_number" class="form-control">
+              <option value="1" selected>Dose 1 (Primary)</option>
+              <option value="2">Dose 2</option>
+              <option value="3">Precautionary / Booster Dose</option>
+            </select>
+          </div>
+
+          <!-- Preferred Date -->
+          <div class="form-group">
+            <label for="prefDateInput" class="form-label">Preferred Date <span class="required">*</span></label>
+            <input
+              type="date"
+              id="prefDateInput"
+              name="preferred_date"
+              class="form-control"
+              required
+            >
+            <span class="validation-feedback feedback-hint" id="error-preferred_date">
+              Select a date on or after today.
+            </span>
+          </div>
+
+          <!-- Center Location -->
+          <div class="form-group">
+            <label for="centerSelect" class="form-label">Designated Health Center <span class="required">*</span></label>
+            <select id="centerSelect" name="center_name" class="form-control">
+              <option value="District Civil Hospital, Pune" selected>District Civil Hospital, Pune</option>
+              <option value="Urban Primary Health Centre, Kothrud">Urban Primary Health Centre, Kothrud</option>
+              <option value="Sassoon General Hospital, Pune">Sassoon General Hospital, Pune</option>
+              <option value="Aundh Sub-District Hospital, Pune">Aundh Sub-District Hospital, Pune</option>
+            </select>
+          </div>
+
+          <!-- ID Proof Selection & Number -->
+          <div class="grid-2" style="margin-bottom: 1.35rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div>
+              <label for="idProofType" class="form-label">Photo ID Type <span class="required">*</span></label>
+              <select id="idProofType" name="id_proof_type" class="form-control" onchange="updateIdPlaceholder(this.value)">
+                <option value="aadhaar" selected>Aadhaar Card (12 digits)</option>
+                <option value="pan">PAN Card (10 chars)</option>
+                <option value="voter_id">Voter ID (10 chars)</option>
+                <option value="passport">Indian Passport (8 chars)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="idProofNum" class="form-label">ID Proof Number <span class="required">*</span></label>
+              <input
+                type="text"
+                id="idProofNum"
+                name="id_proof_number"
+                class="form-control"
+                placeholder="1234 5678 9012"
+                required
+                style="text-transform: uppercase;"
+              >
+              <span class="validation-feedback feedback-hint" id="error-id_proof_number">
+                Must match selected ID regex pattern.
+              </span>
+            </div>
+          </div>
+
+          <!-- Remarks -->
+          <div class="form-group">
+            <label for="remarksText" class="form-label">Special Medical Notes / Allergies (Optional)</label>
+            <textarea id="remarksText" name="remarks" class="form-control" rows="2" placeholder="e.g. History of asthma or past vaccine allergies"></textarea>
+          </div>
+
+          <div style="display: flex; gap: 1rem; margin-top: 1.75rem;">
+            <button type="submit" class="btn btn-primary btn-block" id="submitBookingBtn">Confirm Appointment</button>
+            <a href="dashboard.html" class="btn btn-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Dynamic Footer -->
+  <div id="footer-placeholder"></div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/nav.js"></script>
+  <script src="assets/js/validation.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    function handleTypeChange(val) {
+      const doseGroup = document.getElementById('doseNumberGroup');
+      if (val === 'rtpcr_test') {
+        doseGroup.style.display = 'none';
+      } else {
+        doseGroup.style.display = 'block';
+      }
+    }
+
+    function updateIdPlaceholder(val) {
+      const input = document.getElementById('idProofNum');
+      switch (val) {
+        case 'aadhaar':  input.placeholder = '1234 5678 9012'; break;
+        case 'pan':      input.placeholder = 'ABCDE1234F'; break;
+        case 'voter_id': input.placeholder = 'ABC1234567'; break;
+        case 'passport': input.placeholder = 'A1234567'; break;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const user = await initNav();
+      if (!user) {
+        sessionStorage.setItem('flash_info', 'Please sign in to schedule an appointment.');
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // Set min date to today, default to tomorrow
+      const today = new Date().toISOString().split('T')[0];
+      const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+      const dateInput = document.getElementById('prefDateInput');
+      dateInput.min = today;
+      dateInput.value = tomorrow;
+
+      const form = document.getElementById('bookingForm');
+      const submitBtn = document.getElementById('submitBookingBtn');
+      const alertBox = document.getElementById('bookingAlertBox');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        alertBox.innerHTML = '';
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Confirming appointment…';
+
+        const payload = {
+          registration_type: form.registration_type.value,
+          dose_number: form.dose_number.value,
+          preferred_date: form.preferred_date.value,
+          center_name: form.center_name.value,
+          id_proof_type: form.id_proof_type.value,
+          id_proof_number: form.id_proof_number.value.trim().toUpperCase(),
+          remarks: form.remarks.value.trim()
+        };
+
+        try {
+          const res = await apiBookAppointment(payload);
+          if (res.success) {
+            sessionStorage.setItem('flash_success', 'Appointment confirmed successfully! Details have been added to your dashboard.');
+            window.location.href = 'dashboard.html';
+          } else {
+            if (res.errors) {
+              showFieldErrors(res.errors);
+            }
+            alertBox.innerHTML = `
+              <div class="alert alert-danger" style="margin-bottom: 1.25rem;">
+                <span class="alert-icon">⚠</span>
+                <div class="alert-content">${res.message || 'Please correct the highlighted fields.'}</div>
+              </div>
+            `;
+          }
+        } catch (err) {
+          alertBox.innerHTML = `
+            <div class="alert alert-danger" style="margin-bottom: 1.25rem;">
+              <span class="alert-icon">⚠</span>
+              <div class="alert-content">Network error while saving appointment. Please try again.</div>
+            </div>
+          `;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Confirm Appointment';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+

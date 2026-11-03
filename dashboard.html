@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Citizen Dashboard - Manage your health profile, appointments, and community posts.">
+  <meta name="author" content="COVID-19 Public Health Portal">
+  <title>Citizen Dashboard - COVID-19 Portal</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+
+  <!-- Dynamic Header & Navbar -->
+  <div id="header-placeholder"></div>
+
+  <main role="main">
+    <div class="container dashboard-container" style="padding: 2.5rem 1.5rem 5rem;">
+      
+      <!-- Dashboard Top Welcome Bar -->
+      <div class="dashboard-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-color);">
+        <div class="dashboard-title">
+          <span class="badge badge-primary" style="margin-bottom: 0.35rem;">Authenticated Citizen Portal</span>
+          <h1 style="font-size: 2.15rem; margin-bottom: 0.35rem; color: #0f172a;" id="dashWelcomeTitle">
+            Welcome back!
+          </h1>
+          <p class="text-muted" style="margin-bottom: 0;" id="dashSubtitle">
+            Access your health profile, submit experiences, and manage healthcare appointments.
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <a href="information.html" class="btn btn-secondary">
+            📖 Explore Info
+          </a>
+          <button id="dashLogoutBtn" class="btn btn-secondary" style="color: var(--danger); border-color: #fecaca; background: #fff; cursor: pointer;">
+            🚪 Sign Out
+          </button>
+        </div>
+      </div>
+
+      <div class="dashboard-grid" style="display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 2rem; align-items: start;">
+        
+        <!-- Left Column: User Account Information & Quick Health Links -->
+        <aside>
+          
+          <!-- Account Profile Card -->
+          <div class="profile-card" style="background: #ffffff; padding: 2rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-md);">
+            <div class="profile-avatar" id="dashAvatar" style="width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--teal)); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 800; margin: 0 auto 1rem;">
+              U
+            </div>
+            <h3 class="profile-name text-center" id="dashProfileName" style="font-size: 1.35rem; margin-bottom: 0.25rem; color: #0f172a;">
+              Loading...
+            </h3>
+            <div class="profile-email text-center text-muted" id="dashProfileEmail" style="font-size: 0.9rem; margin-bottom: 1.5rem;">
+              ...
+            </div>
+
+            <div class="profile-details" style="display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.9rem; border-top: 1px solid var(--border-color); padding-top: 1.25rem;">
+              <div style="display: flex; justify-content: space-between;">
+                <span class="text-muted">Mobile Number:</span>
+                <strong id="dashProfileMobile">N/A</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span class="text-muted">Gender:</span>
+                <strong id="dashProfileGender">Prefer not to say</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span class="text-muted">Account Role:</span>
+                <span class="badge badge-primary" id="dashProfileRole" style="font-size: 0.72rem;">USER</span>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span class="text-muted">Session Security:</span>
+                <span style="color: var(--success); font-weight: 700;">● Active Secure Session</span>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.75rem;">
+              <button id="dashCardLogoutBtn" class="btn btn-secondary btn-block" style="font-size: 0.88rem; color: var(--danger); background: #fff; cursor: pointer;">
+                Sign Out of Account
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick COVID-19 Information Shortcuts -->
+          <div class="card mt-4" style="background: #ffffff; padding: 1.75rem;">
+            <h4 style="font-size: 1.1rem; margin-bottom: 1rem; color: #0f172a;">Quick COVID-19 Navigation</h4>
+            <div style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.9rem;">
+              <a href="information.html#overview" style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.85rem; background: var(--bg-body); border-radius: var(--radius-sm); color: inherit; text-decoration: none;">
+                <span>🔬 SARS-CoV-2 Overview</span>
+                <span>&rarr;</span>
+              </a>
+              <a href="information.html#symptoms" style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.85rem; background: var(--bg-body); border-radius: var(--radius-sm); color: inherit; text-decoration: none;">
+                <span>🩺 Symptom Categories</span>
+                <span>&rarr;</span>
+              </a>
+              <a href="information.html#triage" style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.85rem; background: var(--bg-body); border-radius: var(--radius-sm); color: inherit; text-decoration: none;">
+                <span>⚖️ Self-Assessment Triage</span>
+                <span>&rarr;</span>
+              </a>
+              <a href="information.html#prevention" style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.85rem; background: var(--bg-body); border-radius: var(--radius-sm); color: inherit; text-decoration: none;">
+                <span>🛡️ Prevention & Hygiene</span>
+                <span>&rarr;</span>
+              </a>
+              <a href="information.html#medical-care" style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.85rem; background: #fef2f2; border-radius: var(--radius-sm); color: #b91c1c; text-decoration: none; font-weight: 600;">
+                <span>🚨 When to Seek Care</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+        </aside>
+
+        <!-- Right Column: Comment Submission Form, User Comments, & Appointments -->
+        <div>
+          
+          <!-- Direct Comment Submission Form on Dashboard -->
+          <div class="card mb-4" style="background: #ffffff; padding: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+              <div>
+                <h3 style="font-size: 1.25rem; margin-bottom: 0.2rem;">Share Healthcare Feedback or Experience</h3>
+                <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 0;">Submit a comment or recovery tip to the public community feed.</p>
+              </div>
+              <a href="comments.html" class="nav-btn-outline" style="font-size: 0.82rem; padding: 0.35rem 0.75rem;">
+                View Public Forum &rarr;
+              </a>
+            </div>
+
+            <div id="dashCommentAlertBox"></div>
+
+            <form class="validate-form" novalidate id="dashboardCommentForm">
+              <div class="form-group">
+                <textarea
+                  id="dashboardCommentText"
+                  name="comment_text"
+                  class="form-control"
+                  rows="3"
+                  placeholder="Share recovery guidance, testing experience, or vaccination feedback..."
+                  required
+                  minlength="5"
+                  maxlength="1000"
+                ></textarea>
+                <span class="validation-feedback feedback-hint" id="error-comment_text">
+                  5 - 1000 characters. Content is safely escaped to prevent script injection.
+                </span>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="padding: 0.6rem 1.4rem;" id="submitDashCommentBtn">
+                💬 Post Comment to Forum
+              </button>
+            </form>
+          </div>
+
+          <!-- User's Submitted Comments List -->
+          <div class="card mb-4" style="background: #ffffff; padding: 2rem;">
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.2rem;" id="myCommentsHeader">My Submitted Comments (0)</h3>
+            <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 1.25rem;">Comments and posts you contributed to the community feed.</p>
+
+            <div id="dashMyCommentsContainer">
+              <div style="background: #f8fafc; border: 1px dashed var(--border-color); border-radius: var(--radius-md); padding: 1.5rem; text-align: center;">
+                <p class="text-muted" style="margin-bottom: 0; font-size: 0.9rem;">
+                  Loading your comments...
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vaccine Appointments & Service Bookings -->
+          <div class="card" style="background: #ffffff; padding: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+              <div>
+                <h3 style="font-size: 1.25rem; margin-bottom: 0.2rem;">Vaccine & Service Appointments</h3>
+                <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 0;">Your scheduled or administered healthcare visits.</p>
+              </div>
+              <a href="new_registration.html" class="nav-btn-primary" style="font-size: 0.82rem; padding: 0.35rem 0.75rem;">
+                + Book Appointment
+              </a>
+            </div>
+
+            <div id="dashAppointmentsContainer">
+              <div class="empty-state text-center" style="padding: 2rem 1rem;">
+                <p class="text-muted">Loading appointments...</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Dynamic Footer -->
+  <div id="footer-placeholder"></div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/nav.js"></script>
+  <script src="assets/js/validation.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    function formatRegType(type) {
+      switch (type) {
+        case 'vaccination_dose_1': return 'Vaccination Dose 1';
+        case 'vaccination_dose_2': return 'Vaccination Dose 2';
+        case 'booster_precaution': return 'Booster / Precaution Dose';
+        case 'rtpcr_test':         return 'RT-PCR Diagnostic Test';
+        default:                   return type.replace(/_/g, ' ');
+      }
+    }
+
+    function formatStatusBadge(status) {
+      switch (status) {
+        case 'confirmed': return '<span class="badge badge-primary">Confirmed</span>';
+        case 'completed': return '<span class="badge badge-success">Completed</span>';
+        case 'pending':   return '<span class="badge badge-warning">Pending</span>';
+        case 'cancelled': return '<span class="badge badge-danger">Cancelled</span>';
+        default:          return `<span class="badge badge-secondary">${status}</span>`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const user = await initNav();
+      if (!user) {
+        sessionStorage.setItem('flash_info', 'Please sign in to access your citizen dashboard.');
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // Populate User Profile
+      document.getElementById('dashWelcomeTitle').textContent = `Welcome back, ${user.name}!`;
+      document.getElementById('dashSubtitle').innerHTML = `Citizen ID: <strong>#CP-${String(user.id).padStart(5, '0')}</strong> &bull; Access your health profile, submit experiences, and manage healthcare appointments.`;
+      document.getElementById('dashAvatar').textContent = user.name.charAt(0).toUpperCase();
+      document.getElementById('dashProfileName').textContent = user.name;
+      document.getElementById('dashProfileEmail').textContent = user.email;
+      document.getElementById('dashProfileMobile').textContent = `+91 ${user.phone || 'N/A'}`;
+      document.getElementById('dashProfileGender').textContent = ucfirst((user.gender || 'prefer_not_to_say').replace(/_/g, ' '));
+      document.getElementById('dashProfileRole').textContent = (user.role || 'USER').toUpperCase();
+
+      // Sign out handlers
+      const handleLogout = async () => {
+        await apiLogout();
+        sessionStorage.setItem('flash_info', 'You have been safely signed out.');
+        window.location.href = 'login.html';
+      };
+      document.getElementById('dashLogoutBtn').addEventListener('click', handleLogout);
+      document.getElementById('dashCardLogoutBtn').addEventListener('click', handleLogout);
+
+      // Function to load user's comments
+      async function loadUserComments() {
+        const container = document.getElementById('dashMyCommentsContainer');
+        const header = document.getElementById('myCommentsHeader');
+        try {
+          const allComments = await apiGetComments();
+          const userComments = allComments.filter(c => c.user_id === user.id);
+          header.textContent = `My Submitted Comments (${userComments.length})`;
+
+          if (userComments.length === 0) {
+            container.innerHTML = `
+              <div style="background: #f8fafc; border: 1px dashed var(--border-color); border-radius: var(--radius-md); padding: 1.5rem; text-align: center;">
+                <p class="text-muted" style="margin-bottom: 0; font-size: 0.9rem;">
+                  You haven't posted any comments yet. Use the form above to share your first update!
+                </p>
+              </div>
+            `;
+          } else {
+            container.innerHTML = `
+              <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+                ${userComments.map(cm => `
+                  <div style="padding: 1rem 1.25rem; background: var(--bg-body); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                      <span style="font-size: 0.75rem; color: var(--text-muted);">${formatDate(cm.created_at)}</span>
+                      <span class="badge badge-success" style="font-size: 0.65rem;">Active Public</span>
+                    </div>
+                    <p style="margin-bottom: 0; font-size: 0.92rem; color: var(--text-main); line-height: 1.6;">
+                      ${cm.comment_text.replace(/\n/g, '<br>')}
+                    </p>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          }
+        } catch (e) {
+          container.innerHTML = '<p class="text-muted">Could not load comments at this time.</p>';
+        }
+      }
+
+      // Function to load user's appointments
+      async function loadAppointments() {
+        const container = document.getElementById('dashAppointmentsContainer');
+        try {
+          const appointments = await apiGetAppointments();
+          if (!appointments || appointments.length === 0) {
+            container.innerHTML = `
+              <div class="empty-state text-center" style="padding: 2rem 1rem;">
+                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">💉</div>
+                <h4 style="font-size: 1.1rem; margin-bottom: 0.35rem;">No Appointments Scheduled</h4>
+                <p class="text-muted" style="max-width: 420px; margin: 0 auto 1.25rem; font-size: 0.88rem;">
+                  You have not registered for any vaccination or RT-PCR test slots yet.
+                </p>
+                <a href="new_registration.html" class="btn btn-primary" style="font-size: 0.88rem;">
+                  Book Vaccination Slot Now
+                </a>
+              </div>
+            `;
+          } else {
+            container.innerHTML = `
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Service Type</th>
+                      <th>Dose #</th>
+                      <th>Preferred Date</th>
+                      <th>Center Location</th>
+                      <th>ID Proof</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${appointments.map(r => `
+                      <tr>
+                        <td><strong>${formatRegType(r.registration_type)}</strong></td>
+                        <td>Dose ${r.dose_number}</td>
+                        <td>${formatDate(r.preferred_date).split(',')[0]}</td>
+                        <td>${r.center_name}</td>
+                        <td>
+                          <span style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); display: block;">
+                            ${r.id_proof_type}
+                          </span>
+                          <code>${r.id_proof_number}</code>
+                        </td>
+                        <td>${formatStatusBadge(r.status)}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `;
+          }
+        } catch (e) {
+          container.innerHTML = '<p class="text-muted">Could not load appointment history.</p>';
+        }
+      }
+
+      // Handle comment post from dashboard
+      const commentForm = document.getElementById('dashboardCommentForm');
+      const commentAlert = document.getElementById('dashCommentAlertBox');
+      const submitCommentBtn = document.getElementById('submitDashCommentBtn');
+
+      commentForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        commentAlert.innerHTML = '';
+        const text = document.getElementById('dashboardCommentText').value.trim();
+        if (text.length < 5) {
+          commentAlert.innerHTML = `
+            <div class="alert alert-danger" style="margin-bottom: 1rem;">
+              <span class="alert-icon">⚠</span>
+              <div class="alert-content">Comment must be at least 5 characters.</div>
+            </div>
+          `;
+          return;
+        }
+
+        submitCommentBtn.disabled = true;
+        submitCommentBtn.textContent = 'Posting comment…';
+
+        try {
+          const res = await apiPostComment(text);
+          if (res.success) {
+            commentAlert.innerHTML = `
+              <div class="alert alert-success" style="margin-bottom: 1rem;">
+                <span class="alert-icon">✓</span>
+                <div class="alert-content">${res.message || 'Comment posted successfully!'}</div>
+              </div>
+            `;
+            document.getElementById('dashboardCommentText').value = '';
+            await loadUserComments();
+          } else {
+            commentAlert.innerHTML = `
+              <div class="alert alert-danger" style="margin-bottom: 1rem;">
+                <span class="alert-icon">⚠</span>
+                <div class="alert-content">${res.message || 'Failed to post comment.'}</div>
+              </div>
+            `;
+          }
+        } catch (err) {
+          commentAlert.innerHTML = `
+            <div class="alert alert-danger" style="margin-bottom: 1rem;">
+              <span class="alert-icon">⚠</span>
+              <div class="alert-content">Network error while posting comment.</div>
+            </div>
+          `;
+        } finally {
+          submitCommentBtn.disabled = false;
+          submitCommentBtn.textContent = '💬 Post Comment to Forum';
+        }
+      });
+
+      // Load initial lists
+      await loadUserComments();
+      await loadAppointments();
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,122 @@
+{
+    "1": {
+        "id": "TC_REG_01",
+        "scenario": "Empty registration form",
+        "input": "All fields submitted as empty strings (\"\")",
+        "expected": "Registration rejected; errors for all required fields returned",
+        "actual": "Rejected with errors: full_name, email, mobile, phone, password",
+        "status": "PASS"
+    },
+    "2": {
+        "id": "TC_REG_02",
+        "scenario": "Valid registration",
+        "input": "Name: \"Kavita Joshi\", Email: \"kavita.joshi@example.com\", Mobile: \"9822012345\", Pass: \"Kavita@2026\"",
+        "expected": "Account successfully created in database with generated user_id",
+        "actual": "Account created with user_id = 1",
+        "status": "PASS"
+    },
+    "3": {
+        "id": "TC_REG_03",
+        "scenario": "Invalid name",
+        "input": "Name: \"User123 <script>\" (digits & script tags)",
+        "expected": "Name rejected by regex; error message displayed",
+        "actual": "Rejected: Name can only contain alphabets, spaces, dots, and apostrophes.",
+        "status": "PASS"
+    },
+    "4": {
+        "id": "TC_REG_04",
+        "scenario": "Invalid email",
+        "input": "Email: \"amit.sharma@invalid\" (missing valid TLD domain)",
+        "expected": "Email rejected by RFC\/regex validator",
+        "actual": "Rejected: Please enter a valid email address (e.g., name@example.com).",
+        "status": "PASS"
+    },
+    "5": {
+        "id": "TC_REG_05",
+        "scenario": "Invalid mobile number",
+        "input": "Mobile: \"1234567890\" (starts with 1, not Indian 6-9 prefix)",
+        "expected": "Mobile number rejected by Indian mobile regex",
+        "actual": "Rejected: Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9 (with optional +91).",
+        "status": "PASS"
+    },
+    "6": {
+        "id": "TC_REG_06",
+        "scenario": "Weak password",
+        "input": "Password: \"weakpass\" (missing uppercase, number, special char)",
+        "expected": "Password rejected by complexity requirements",
+        "actual": "Rejected: Password must contain at least one uppercase letter.",
+        "status": "PASS"
+    },
+    "7": {
+        "id": "TC_REG_07",
+        "scenario": "Password mismatch",
+        "input": "Password: \"Secure@Pass123\", Confirm: \"Different@Pass999\"",
+        "expected": "Password mismatch detected and rejected",
+        "actual": "Rejected: Passwords do not match.",
+        "status": "PASS"
+    },
+    "8": {
+        "id": "TC_REG_08",
+        "scenario": "Duplicate email registration",
+        "input": "Email: \"kavita.joshi@example.com\" (already registered)",
+        "expected": "Registration blocked; duplicate email error returned",
+        "actual": "Blocked: An account with this email address already exists.",
+        "status": "PASS"
+    },
+    "9": {
+        "id": "TC_AUTH_01",
+        "scenario": "Successful login",
+        "input": "Email: \"kavita.joshi@example.com\", Password: \"Kavita@2026\"",
+        "expected": "Credentials verified via BCrypt; session initialized; redirect allowed",
+        "actual": "Login success: \"Login successful. Welcome back, Kavita Joshi!\", session user_id = 1",
+        "status": "PASS"
+    },
+    "10": {
+        "id": "TC_AUTH_02",
+        "scenario": "Invalid login",
+        "input": "Email: \"kavita.joshi@example.com\", Password: \"WrongPassword!999\"",
+        "expected": "Authentication rejected; generic security error message displayed",
+        "actual": "Rejected: \"Invalid email or password.\"",
+        "status": "PASS"
+    },
+    "11": {
+        "id": "TC_COMM_01",
+        "scenario": "Comment submission",
+        "input": "Authenticated user posts: \"Completed vaccination dose smoothly at civil hospital. Highly recommended!\"",
+        "expected": "Comment inserted into MySQL comments table with active status",
+        "actual": "Inserted successfully with comment id = 1",
+        "status": "PASS"
+    },
+    "12": {
+        "id": "TC_COMM_02",
+        "scenario": "Empty comment",
+        "input": "Comment: \"   \" (whitespace-only)",
+        "expected": "Rejected with \"Comment cannot be empty\" validation error",
+        "actual": "Rejected: \"Comment text cannot be empty.\"",
+        "status": "PASS"
+    },
+    "13": {
+        "id": "TC_DB_01",
+        "scenario": "Database record storage",
+        "input": "Query SELECT on comments JOIN users by ID (1)",
+        "expected": "Stored record retrieved accurately with relational foreign-key integrity",
+        "actual": "Record verified: User \"Kavita Joshi\", Text matches",
+        "status": "PASS"
+    },
+    "14": {
+        "id": "TC_SEC_01",
+        "scenario": "Unauthorized dashboard access",
+        "input": "Unauthenticated HTTP request attempting to access dashboard.php",
+        "expected": "require_login() detects empty session, blocks access, redirects to login.php",
+        "actual": "Blocked: is_logged_in() returned false; access denied for unauthenticated state",
+        "status": "PASS"
+    },
+    "15": {
+        "id": "TC_SEC_02",
+        "scenario": "Logout and session termination",
+        "input": "User clicks Logout -> calls logout_user()",
+        "expected": "Session variables unset, session cookie destroyed, session state terminated",
+        "actual": "Session terminated: $_SESSION is empty array, is_logged_in() is false",
+        "status": "PASS"
+    }
+}

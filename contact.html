@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Contact COVID-19 Information Portal - Emergency helplines directory and verified inquiry submission.">
+  <meta name="author" content="COVID-19 Public Health Portal">
+  <title>Contact Us & Emergency Helplines | COVID-19 Information Portal</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+  <!-- Dynamic Header & Navbar -->
+  <div id="header-placeholder"></div>
+
+  <main role="main">
+    <!-- Header Banner -->
+    <section style="background: linear-gradient(135deg, #0f172a 0%, #0d9488 100%); color: #ffffff; padding: 3.5rem 0 3rem;">
+      <div class="container">
+        <div style="max-width: 800px;">
+          <span class="badge badge-primary" style="background: rgba(204, 251, 241, 0.2); color: #ccfbf1; border: 1px solid rgba(204, 251, 241, 0.4); margin-bottom: 0.75rem;">
+            Official Support & Emergency Escalation
+          </span>
+          <h1 style="color: #ffffff; font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem;">
+            Contact Us & Emergency Helplines
+          </h1>
+          <p style="color: #f0fdfa; font-size: 1.1rem; line-height: 1.7; margin-bottom: 0;">
+            Have a question regarding COVID-19 vaccination slots, clinical triage guidelines, or portal services? Reach out through our verified channels or submit an official inquiry below.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="container" style="padding: 3.5rem 1.5rem 5rem;">
+
+      <div class="grid-2" style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: start;">
+        
+        <!-- Left Column: Validated Contact Form -->
+        <div>
+          <div class="card" style="padding: 2.25rem;">
+            <div style="margin-bottom: 1.5rem;">
+              <h2 style="font-size: 1.6rem; margin-bottom: 0.35rem;">Send an Inquiry</h2>
+              <p class="text-muted" style="margin-bottom: 0; font-size: 0.92rem;">
+                All inquiries are processed securely and routed to official healthcare representatives.
+              </p>
+            </div>
+
+            <div id="contactAlertBox"></div>
+
+            <form class="validate-form" novalidate id="contactForm">
+              <!-- Full Name -->
+              <div class="form-group">
+                <label for="contactName" class="form-label">
+                  Your Full Name <span class="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="contactName"
+                  name="name"
+                  class="form-control"
+                  placeholder="e.g. Anil Verma"
+                  required
+                  autocomplete="name"
+                >
+                <span class="validation-feedback feedback-hint" id="error-name">
+                  Letters, spaces, dots (3 - 50 characters).
+                </span>
+              </div>
+
+              <!-- Email Address -->
+              <div class="form-group">
+                <label for="contactEmail" class="form-label">
+                  Email Address <span class="required">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="contactEmail"
+                  name="email"
+                  class="form-control"
+                  placeholder="e.g. anil.verma@example.com"
+                  required
+                  autocomplete="email"
+                >
+                <span class="validation-feedback feedback-hint" id="error-email">
+                  Valid email for our response.
+                </span>
+              </div>
+
+              <!-- Subject -->
+              <div class="form-group">
+                <label for="contactSubject" class="form-label">
+                  Subject / Inquiry Topic <span class="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="contactSubject"
+                  name="subject"
+                  class="form-control"
+                  placeholder="e.g. Query regarding Booster dose certificate"
+                  required
+                >
+                <span class="validation-feedback feedback-hint" id="error-subject">
+                  Brief topic description (3 - 150 characters).
+                </span>
+              </div>
+
+              <!-- Message -->
+              <div class="form-group">
+                <label for="contactMessage" class="form-label">
+                  Detailed Message <span class="required">*</span>
+                </label>
+                <textarea
+                  id="contactMessage"
+                  name="message"
+                  class="form-control"
+                  rows="5"
+                  placeholder="Please provide complete details regarding your healthcare or portal query..."
+                  required
+                ></textarea>
+                <span class="validation-feedback feedback-hint" id="error-message">
+                  Minimum 10 characters required.
+                </span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1.5rem;" id="submitContactBtn">
+                📨 Submit Official Inquiry
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right Column: Emergency Helplines & Office Info -->
+        <div>
+          
+          <!-- 24x7 Helplines Card -->
+          <div class="card mb-4" style="border-top: 4px solid var(--danger);">
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem; color: #b91c1c;">
+              🚨 24x7 Emergency Hotlines
+            </h3>
+            <p class="text-muted" style="font-size: 0.88rem; line-height: 1.6; margin-bottom: 1.25rem;">
+              In case of severe difficulty breathing, SpO2 &lt; 94%, or sudden chest tightness, call immediately:
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <div style="padding: 0.85rem; background: #fef2f2; border-radius: var(--radius-md); border: 1px solid #fecaca;">
+                <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #991b1b;">National COVID-19 Helpline</div>
+                <strong style="font-size: 1.3rem; color: #b91c1c;">📞 1075 (Toll-Free)</strong>
+              </div>
+              <div style="padding: 0.85rem; background: #eff6ff; border-radius: var(--radius-md); border: 1px solid #bfdbfe;">
+                <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #1e40af;">MoHFW Central Helpdesk</div>
+                <strong style="font-size: 1.15rem; color: #1d4ed8;">📞 +91-11-23978046</strong>
+              </div>
+              <div style="padding: 0.85rem; background: #f0fdf4; border-radius: var(--radius-md); border: 1px solid #bbf7d0;">
+                <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #166534;">Emergency Ambulance Dispatch</div>
+                <strong style="font-size: 1.15rem; color: #15803d;">🚑 108 / 102</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- State Helplines Reference -->
+          <div class="card" style="padding: 1.75rem;">
+            <h4 style="font-size: 1.1rem; margin-bottom: 0.75rem;">Regional Helplines (India)</h4>
+            <ul style="padding-left: 1.2rem; font-size: 0.85rem; line-height: 1.8; color: #475569;">
+              <li><strong>Maharashtra:</strong> 020-26127394</li>
+              <li><strong>Delhi:</strong> 011-22307145</li>
+              <li><strong>Karnataka:</strong> 104</li>
+              <li><strong>Tamil Nadu:</strong> 044-29510500</li>
+              <li><strong>Gujarat:</strong> 104</li>
+            </ul>
+            <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--border-color); font-size: 0.82rem; color: var(--text-muted);">
+              Official email: <a href="mailto:technicalquery.covid19@gov.in">technicalquery.covid19@gov.in</a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Dynamic Footer -->
+  <div id="footer-placeholder"></div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/nav.js"></script>
+  <script src="assets/js/validation.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initNav();
+
+      const form = document.getElementById('contactForm');
+      const submitBtn = document.getElementById('submitContactBtn');
+      const alertBox = document.getElementById('contactAlertBox');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        alertBox.innerHTML = '';
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting inquiry…';
+
+        const formData = {
+          name: form.name.value.trim(),
+          email: form.email.value.trim(),
+          subject: form.subject.value.trim(),
+          message: form.message.value.trim()
+        };
+
+        try {
+          const res = await apiPostContact(formData);
+          if (res.success) {
+            alertBox.innerHTML = `
+              <div class="alert alert-success" style="margin-bottom: 1.25rem;">
+                <span class="alert-icon">✓</span>
+                <div class="alert-content">${res.message}</div>
+              </div>
+            `;
+            form.reset();
+          } else {
+            if (res.errors) {
+              showFieldErrors(res.errors);
+            }
+            alertBox.innerHTML = `
+              <div class="alert alert-danger" style="margin-bottom: 1.25rem;">
+                <span class="alert-icon">⚠</span>
+                <div class="alert-content">${res.message || 'Please correct the errors in the form.'}</div>
+              </div>
+            `;
+          }
+        } catch (err) {
+          alertBox.innerHTML = `
+            <div class="alert alert-danger" style="margin-bottom: 1.25rem;">
+              <span class="alert-icon">⚠</span>
+              <div class="alert-content">Unable to connect to the server. Please try again.</div>
+            </div>
+          `;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '📨 Submit Official Inquiry';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+

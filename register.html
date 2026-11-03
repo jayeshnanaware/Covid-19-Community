@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Citizen Registration - Register for COVID-19 health services, vaccination tracking, and community support.">
+  <meta name="author" content="COVID-19 Public Health Portal">
+  <title>Citizen Registration | COVID-19 Information Portal</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+  <!-- Dynamic Header & Navbar -->
+  <div id="header-placeholder"></div>
+
+  <main role="main">
+    <div class="container" style="padding: 2.5rem 1.5rem 4rem;">
+      <div class="form-card" style="max-width: 540px; margin: 0 auto; background: #ffffff; padding: 2.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); border: 1px solid var(--border-color);">
+        
+        <div class="form-header text-center" style="margin-bottom: 2rem;">
+          <div class="brand-icon" style="width: 52px; height: 52px; font-size: 1.6rem; background: linear-gradient(135deg, var(--primary), var(--teal)); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: white; margin: 0 auto 1rem;">📝</div>
+          <h2 style="font-size: 1.85rem; margin-bottom: 0.35rem; color: #0f172a;">Citizen Registration</h2>
+          <p class="text-muted" style="font-size: 0.92rem; margin-bottom: 0;">Create an account to access health services, schedule appointments, and share recovery experiences.</p>
+        </div>
+
+        <div id="registerAlertBox"></div>
+
+        <form class="validate-form" novalidate id="registrationForm">
+          <!-- 1. Full Name -->
+          <div class="form-group">
+            <label for="fullNameInput" class="form-label">
+              Full Name <span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              id="fullNameInput"
+              name="full_name"
+              class="form-control"
+              placeholder="e.g. Rahul Sharma"
+              required
+              autocomplete="name"
+            >
+            <span class="validation-feedback feedback-hint" id="error-full_name">
+              Letters, dots, and spaces (3-50 chars).
+            </span>
+          </div>
+
+          <!-- 2. Email Address -->
+          <div class="form-group">
+            <label for="emailInput" class="form-label">
+              Email Address <span class="required">*</span>
+            </label>
+            <input
+              type="email"
+              id="emailInput"
+              name="email"
+              class="form-control"
+              placeholder="e.g. rahul.sharma@example.com"
+              required
+              autocomplete="email"
+            >
+            <span class="validation-feedback feedback-hint" id="error-email">
+              Standard email format (unique per account).
+            </span>
+          </div>
+
+          <!-- 3. Indian Mobile Number -->
+          <div class="form-group">
+            <label for="mobileInput" class="form-label">
+              Mobile Number (India) <span class="required">*</span>
+            </label>
+            <input
+              type="tel"
+              id="mobileInput"
+              name="mobile"
+              class="form-control"
+              placeholder="e.g. 9823012345 or +91 9823012345"
+              required
+              autocomplete="tel"
+            >
+            <span class="validation-feedback feedback-hint" id="error-mobile">
+              10-digit Indian mobile starting with 6, 7, 8, or 9.
+            </span>
+          </div>
+
+          <!-- 4. Password with Strength Meter and Show/Hide Toggle -->
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <label for="passwordInput" class="form-label" style="margin-bottom: 0;">
+                Password <span class="required">*</span>
+              </label>
+              <button type="button" class="toggle-password-btn" data-target="passwordInput" style="background: none; border: none; font-size: 0.8rem; color: var(--primary); cursor: pointer; padding: 0;">
+                👁 Show
+              </button>
+            </div>
+            <input
+              type="password"
+              id="passwordInput"
+              name="password"
+              class="form-control"
+              placeholder="Create a strong password"
+              required
+              autocomplete="new-password"
+            >
+            <!-- Password Strength Meter -->
+            <div class="password-meter" aria-hidden="true" style="margin-top: 0.4rem; height: 6px; background: #e2e8f0; border-radius: var(--radius-full); overflow: hidden;">
+              <div class="password-meter-fill" id="passwordStrengthBar" style="height: 100%; width: 0%; transition: width 0.3s ease, background-color 0.3s ease;"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.3rem;">
+              <span class="validation-feedback feedback-hint" id="error-password">
+                Min 8 chars: 1 uppercase, 1 lowercase, 1 number, 1 special char.
+              </span>
+              <span id="passwordStrengthText" style="font-size: 0.75rem; font-weight: 700;"></span>
+            </div>
+          </div>
+
+          <!-- 5. Confirm Password -->
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <label for="confirmPasswordInput" class="form-label" style="margin-bottom: 0;">
+                Confirm Password <span class="required">*</span>
+              </label>
+              <button type="button" class="toggle-password-btn" data-target="confirmPasswordInput" style="background: none; border: none; font-size: 0.8rem; color: var(--primary); cursor: pointer; padding: 0;">
+                👁 Show
+              </button>
+            </div>
+            <input
+              type="password"
+              id="confirmPasswordInput"
+              name="confirm_password"
+              class="form-control"
+              placeholder="Re-enter your password"
+              required
+              autocomplete="new-password"
+            >
+            <span class="validation-feedback feedback-hint" id="error-confirm_password">
+              Must match password entered above.
+            </span>
+          </div>
+
+          <!-- Optional Gender -->
+          <div class="form-group">
+            <label for="genderSelect" class="form-label">Gender (Optional)</label>
+            <select id="genderSelect" name="gender" class="form-control">
+              <option value="prefer_not_to_say" selected>Prefer not to say</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1.75rem; padding: 0.85rem;" id="submitRegisterBtn">
+            Create My Account
+          </button>
+
+          <div class="text-center mt-3" style="font-size: 0.92rem; color: var(--text-muted); margin-top: 1.25rem;">
+            Already registered? <a href="login.html" style="font-weight: 600;">Sign in to your account</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Dynamic Footer -->
+  <div id="footer-placeholder"></div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/nav.js"></script>
+  <script src="assets/js/validation.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initNav();
+
+      const form = document.getElementById('registrationForm');
+      const submitBtn = document.getElementById('submitRegisterBtn');
+      const alertBox = document.getElementById('registerAlertBox');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        alertBox.innerHTML = '';
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Creating account…';
+
+        const payload = {
+          full_name: form.full_name.value.trim(),
+          email: form.email.value.trim(),
+          mobile: form.mobile.value.trim(),
+          password: form.password.value,
+          confirm_password: form.confirm_password.value,
+          gender: form.gender.value
+        };
+
+        try {
+          const res = await apiRegister(payload);
+          if (res.success) {
+            sessionStorage.setItem('flash_success', 'Registration successful! You can now log in with your credentials.');
+            window.location.href = 'login.html';
+          } else {
+            if (res.errors) {
+              showFieldErrors(res.errors);
+            }
+            alertBox.innerHTML = `
+              <div class="alert alert-danger" style="margin-bottom: 1.25rem;">
+                <span class="alert-icon">⚠</span>
+                <div class="alert-content">${res.message || 'Please correct the highlighted fields.'}</div>
+              </div>
+            `;
+          }
+        } catch (err) {
+          alertBox.innerHTML = `
+            <div class="alert alert-danger" style="margin-bottom: 1.25rem;">
+              <span class="alert-icon">⚠</span>
+              <div class="alert-content">Network error while connecting to server. Please try again.</div>
+            </div>
+          `;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Create My Account';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Vial Cap -->
+  <rect x="24" y="6" width="16" height="6" rx="2" fill="#64748b" />
+  <rect x="28" y="12" width="8" height="4" fill="#94a3b8" />
+  <!-- Glass Vial Body -->
+  <rect x="20" y="16" width="24" height="40" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+  <!-- Vaccine Liquid Level -->
+  <path d="M21 34C21 34 26 36 32 34C38 32 43 34 43 34V52C43 54.2 41.2 56 39 56H25C22.8 56 21 54.2 21 52V34Z" fill="#0d9488" />
+  <!-- Label -->
+  <rect x="24" y="24" width="16" height="12" rx="1" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <line x1="27" y1="28" x2="37" y2="28" stroke="#0284c7" stroke-width="1.5" stroke-linecap="round" />
+  <line x1="27" y1="32" x2="34" y2="32" stroke="#64748b" stroke-width="1" stroke-linecap="round" />
+</svg>

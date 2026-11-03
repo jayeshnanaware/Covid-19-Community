@@ -14,6 +14,9 @@ require_once __DIR__ . '/../includes/validators.php';
 require_once __DIR__ . '/../includes/auth.php';
 
 header('Content-Type: application/json');
+header('Cache-Control: no-cache, no-store, must-revalidate');
+header('Pragma: no-cache');
+header('Expires: 0');
 header('X-Content-Type-Options: nosniff');
 
 $method = $_SERVER['REQUEST_METHOD'];
@@ -91,17 +94,41 @@ if ($method === 'POST') {
 
         try {
             $pdo = Database::getConnection();
-            if ($currentUser['role'] === 'admin') {
-                $stmt = $pdo->prepare("DELETE FROM comments WHERE id = :id");
-                $stmt->execute([':id' => $commentId]);
-            } else {
-                $stmt = $pdo->prepare("DELETE FROM comments WHERE id = :id AND user_id = :uid");
-                $stmt->execute([':id' => $commentId, ':uid' => $currentUser['id']]);
+            $currentUserId = (int)$currentUser['id'];
+            $isAdmin = (isset($currentUser['role']) && $currentUser['role'] === 'admin');
+
+            // 1. Locate the comment to verify existence and ownership
+            $checkStmt = $pdo->prepare("SELECT id, user_id FROM comments WHERE id = :id");
+            $checkStmt->execute([':id' => $commentId]);
+            $targetComment = $checkStmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$targetComment) {
+                // Already deleted or does not exist
+                http_response_code(404);
+                echo json_encode(['success' => false, 'message' => 'Comment not found or already deleted.']);
+                exit;
             }
-            echo json_encode(['success' => true, 'message' => 'Comment deleted successfully.']);
+
+            // 2. Enforce ownership: Only comment author or admin may delete
+            if (!$isAdmin && (int)$targetComment['user_id'] !== $currentUserId) {
+                http_response_code(403);
+                echo json_encode(['success' => false, 'message' => 'Permission denied: You can only delete your own posts.']);
+                exit;
+            }
+
+            // 3. Delete comment permanently from database
+            $delStmt = $pdo->prepare("DELETE FROM comments WHERE id = :id");
+            $delStmt->execute([':id' => $commentId]);
+
+            echo json_encode([
+                'success'    => true,
+                'message'    => 'Comment deleted successfully and removed from all community feeds.',
+                'comment_id' => $commentId
+            ]);
         } catch (Exception $ex) {
+            error_log('[Comment Delete Error] ' . $ex->getMessage());
             http_response_code(500);
-            echo json_encode(['success' => false, 'message' => 'Failed to delete comment.']);
+            echo json_encode(['success' => false, 'message' => 'Database error while deleting comment.']);
         }
         exit;
     }

@@ -92,9 +92,16 @@ async function apiLogout() {
  * @returns {Promise<Array>}
  */
 async function apiGetComments() {
-    const res = await fetch(`${API_BASE}/comments.php`);
-    const data = await res.json();
-    return data.success ? data.data : [];
+    try {
+        const res = await fetch(`${API_BASE}/comments.php?_t=${Date.now()}`, {
+            cache: 'no-store',
+            headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate' }
+        });
+        const data = await res.json();
+        return data.success ? data.data : [];
+    } catch {
+        return [];
+    }
 }
 
 /**
@@ -114,7 +121,7 @@ async function apiPostComment(commentText) {
 
 /**
  * Delete a comment by ID
- * @param {number} commentId
+ * @param {number|string} commentId
  * @returns {Promise<object>}
  */
 async function apiDeleteComment(commentId) {
@@ -122,7 +129,7 @@ async function apiDeleteComment(commentId) {
     const res = await fetch(`${API_BASE}/comments.php`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'delete', comment_id: commentId, csrf_token: token })
+        body: JSON.stringify({ action: 'delete', comment_id: Number(commentId), csrf_token: token })
     });
     return res.json();
 }

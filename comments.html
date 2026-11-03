@@ -231,8 +231,8 @@
                         ${timeAgo(c.created_at)}
                       </span>
                       
-                      ${currentUser && (currentUser.id === c.user_id || currentUser.role === 'admin') ? `
-                        <button class="delete-comment-btn" data-id="${c.id}" style="background: none; border: none; color: var(--danger); cursor: pointer; font-size: 0.8rem; padding: 0.2rem 0.5rem; border-radius: var(--radius-sm);" title="Delete Comment">
+                      ${currentUser && (Number(currentUser.id) === Number(c.user_id) || currentUser.role === 'admin') ? `
+                        <button class="delete-comment-btn" data-id="${c.id}" style="background: #fee2e2; border: 1px solid #fca5a5; color: #b91c1c; cursor: pointer; font-size: 0.8rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.25rem;" title="Delete this post">
                           🗑 Delete
                         </button>
                       ` : ''}
@@ -249,19 +249,33 @@
 
           // Attach delete listeners
           document.querySelectorAll('.delete-comment-btn').forEach(btn => {
-            btn.addEventListener('click', async () => {
+            btn.addEventListener('click', async (e) => {
+              e.preventDefault();
               const cid = btn.getAttribute('data-id');
-              if (confirm('Are you sure you want to delete this comment?')) {
-                try {
-                  const res = await apiDeleteComment(cid);
-                  if (res.success) {
-                    await loadFeed();
-                  } else {
-                    alert(res.message || 'Could not delete comment.');
-                  }
-                } catch (e) {
-                  alert('Network error while deleting comment.');
+              if (!confirm('Are you sure you want to delete this comment? It will be removed from all community feeds.')) {
+                return;
+              }
+              btn.disabled = true;
+              btn.textContent = 'Deleting…';
+              try {
+                const res = await apiDeleteComment(cid);
+                if (res.success) {
+                  alertBox.innerHTML = `
+                    <div class="alert alert-success" style="margin-bottom: 1rem;">
+                      <span class="alert-icon">✓</span>
+                      <div class="alert-content">${res.message || 'Comment deleted successfully!'}</div>
+                    </div>
+                  `;
+                  await loadFeed();
+                } else {
+                  alert(res.message || 'Could not delete comment.');
+                  btn.disabled = false;
+                  btn.textContent = '🗑 Delete';
                 }
+              } catch (e) {
+                alert('Network error while deleting comment.');
+                btn.disabled = false;
+                btn.textContent = '🗑 Delete';
               }
             });
           });
@@ -273,6 +287,10 @@
 
       renderActionBox();
       await loadFeed();
+
+      // Automatically refresh the community feed every 8 seconds so deletions and new posts
+      // are updated in real-time across all users' browser screens without manual reload
+      setInterval(loadFeed, 8000);
     });
   </script>
 </body>

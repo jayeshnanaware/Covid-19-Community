@@ -257,7 +257,7 @@
         const header = document.getElementById('myCommentsHeader');
         try {
           const allComments = await apiGetComments();
-          const userComments = allComments.filter(c => c.user_id === user.id);
+          const userComments = allComments.filter(c => Number(c.user_id) === Number(user.id));
           header.textContent = `My Submitted Comments (${userComments.length})`;
 
           if (userComments.length === 0) {
@@ -275,7 +275,12 @@
                   <div style="padding: 1rem 1.25rem; background: var(--bg-body); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
                       <span style="font-size: 0.75rem; color: var(--text-muted);">${formatDate(cm.created_at)}</span>
-                      <span class="badge badge-success" style="font-size: 0.65rem;">Active Public</span>
+                      <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span class="badge badge-success" style="font-size: 0.65rem;">Active Public</span>
+                        <button class="dash-delete-comment-btn" data-id="${cm.id}" style="background: #fee2e2; border: 1px solid #fca5a5; color: #b91c1c; cursor: pointer; font-size: 0.75rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: var(--radius-sm);" title="Delete this post">
+                          🗑 Delete
+                        </button>
+                      </div>
                     </div>
                     <p style="margin-bottom: 0; font-size: 0.92rem; color: var(--text-main); line-height: 1.6;">
                       ${cm.comment_text.replace(/\n/g, '<br>')}
@@ -284,6 +289,33 @@
                 `).join('')}
               </div>
             `;
+
+            // Wire up dashboard delete buttons
+            container.querySelectorAll('.dash-delete-comment-btn').forEach(btn => {
+              btn.addEventListener('click', async (e) => {
+                e.preventDefault();
+                const cid = btn.getAttribute('data-id');
+                if (!confirm('Are you sure you want to delete this comment? It will be permanently removed from the community feed.')) {
+                  return;
+                }
+                btn.disabled = true;
+                btn.textContent = 'Deleting…';
+                try {
+                  const res = await apiDeleteComment(cid);
+                  if (res.success) {
+                    await loadUserComments();
+                  } else {
+                    alert(res.message || 'Could not delete comment.');
+                    btn.disabled = false;
+                    btn.textContent = '🗑 Delete';
+                  }
+                } catch (e) {
+                  alert('Network error while deleting comment.');
+                  btn.disabled = false;
+                  btn.textContent = '🗑 Delete';
+                }
+              });
+            });
           }
         } catch (e) {
           container.innerHTML = '<p class="text-muted">Could not load comments at this time.</p>';

@@ -12,6 +12,8 @@ if (!defined('APP_INIT')) {
     define('APP_INIT', true);
 }
 
+require_once __DIR__ . '/config.php';
+
 class Database {
     private static ?PDO $instance = null;
     private static array $config = [];

@@ -9,6 +9,48 @@ if (!defined('APP_INIT')) {
     define('APP_INIT', true);
 }
 
+/**
+ * Lightweight .env file parser & loader
+ * Reads KEY=VALUE pairs, strips surrounding quotes, and populates putenv(), $_ENV, $_SERVER
+ */
+if (!function_exists('load_env_file')) {
+    function load_env_file(?string $path = null): void {
+        $filePath = $path ?? (dirname(__DIR__) . '/.env');
+        if (!file_exists($filePath) || !is_readable($filePath)) {
+            return;
+        }
+        $lines = file($filePath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        if ($lines === false) {
+            return;
+        }
+        foreach ($lines as $line) {
+            $line = trim($line);
+            if ($line === '' || str_starts_with($line, '#') || str_starts_with($line, ';')) {
+                continue;
+            }
+            if (str_contains($line, '=')) {
+                [$key, $value] = explode('=', $line, 2);
+                $key = trim($key);
+                $value = trim($value);
+                if (
+                    (str_starts_with($value, '"') && str_ends_with($value, '"')) ||
+                    (str_starts_with($value, "'") && str_ends_with($value, "'"))
+                ) {
+                    $value = substr($value, 1, -1);
+                }
+                if ($key !== '') {
+                    putenv("$key=$value");
+                    $_ENV[$key] = $value;
+                    $_SERVER[$key] = $value;
+                }
+            }
+        }
+    }
+}
+
+// Automatically load .env
+load_env_file();
+
 // Environment & Debugging (Set to false in production)
 define('APP_DEBUG', true);
 define('APP_NAME', 'COVID-19 Information Portal');
